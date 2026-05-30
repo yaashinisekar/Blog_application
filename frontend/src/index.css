@@ -1,0 +1,313 @@
+/* ============================================================
+   INKWELL — WARM LITERARY MAGAZINE DESIGN SYSTEM
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+:root {
+  --bg-page:        #F2EDE4;    /* Aged paper cream */
+  --bg-content:     #FFFCF7;    /* Warm pristine white/cream */
+  --bg-elevated:    #FFFCF7;
+  --bg-hover:       #FAF6EE;
+
+  --accent:         #8B3A00;    /* Burnt Sienna */
+  --accent-light:   #A84B0A;
+  --accent-glow:    rgba(139, 58, 0, 0.08);
+
+  --text-title:     #1C1208;    /* Warm near-black */
+  --text-body:      #3D3020;    /* Muted warm wood charcoal */
+  --text-meta:      #8C7B5E;    /* Literary warm gold-grey */
+  --text-muted:     #A5967E;
+
+  --border:         #C8BAA0;    /* Inkwell classic warm border */
+  --border-light:   #E3DBCF;
+
+  --danger:         #A82B1E;    /* Print red */
+  --success:        #2E6B3E;    /* Soft forest green */
+  --warning:        #B57C1E;    /* Warm mustard */
+
+  --font-heading:   'Playfair Display', Georgia, Cambria, serif;
+  --font-body:      'Lora', Georgia, Cambria, serif;
+  --font-quote:     'EB Garamond', Georgia, serif;
+  --font-sans:      'Inter', system-ui, -apple-system, sans-serif;
+
+  --transition:     all 0.25s ease;
+}
+
+[data-theme="dark"] {
+  --bg-page:        #12100E;    /* Dark ink */
+  --bg-content:     #1C1814;    /* Slightly lighter dark ink */
+  --bg-elevated:    #241F1A;
+  --bg-hover:       #2A241F;
+
+  --accent:         #C5522A;    /* Dark mode accent (rust red) */
+  --accent-light:   #E06B3E;
+  --accent-glow:    rgba(197, 82, 42, 0.08);
+
+  --text-title:     #E8DFD0;    /* Light warm cream */
+  --text-body:      #CDC4B5;    /* Slightly muted warm cream */
+  --text-meta:      #9E927F;    /* Muted gold-grey */
+  --text-muted:     #7E7260;
+
+  --border:         #2E2820;    /* Dark rules */
+  --border-light:   #3E352A;
+}
+
+/* 250ms transition for all theme-based styling properties */
+body, header, nav, footer, input, textarea, button, a, div, h1, h2, h3, h4, p, span, li, ul, select {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease, text-decoration-color 250ms ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.9;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--text-title);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent);
+  transition: var(--transition);
+}
+a:hover {
+  color: var(--text-title);
+}
+
+/* ── Layout & Page ── */
+.container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.page-wrapper {
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  min-height: 100vh;
+}
+
+/* Centered Ornament */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  color: var(--border);
+  font-size: 1.2rem;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  height: 1px;
+  width: 80px;
+  background-color: var(--border-light);
+}
+
+/* Drop Cap style */
+.drop-cap::first-letter {
+  font-family: var(--font-heading);
+  font-size: 4.8rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.85;
+  margin: 8px 12px 2px 0;
+  color: var(--accent);
+}
+
+/* Utility Small Caps */
+.small-caps {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-variant: all-small-caps;
+}
+
+/* ── Buttons (Classic Print Style) ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-body);
+  transition: var(--transition);
+  border-radius: 0px;
+}
+
+.btn-primary {
+  background: var(--text-title);
+  color: var(--bg-content);
+  border-color: var(--text-title);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  border-color: var(--border);
+  color: var(--text-body);
+}
+.btn-secondary:hover {
+  background: var(--bg-content);
+  border-color: var(--text-title);
+  color: var(--text-title);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: var(--border-light);
+}
+.btn-danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Form Styling ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-meta);
+}
+
+.form-input, .form-textarea {
+  background: var(--bg-content);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-title);
+  transition: var(--transition);
+  outline: none;
+  border-radius: 0px;
+  width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-glow);
+}
+
+.form-input::placeholder, .form-textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.form-error {
+  background: #FFF5F4;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Loading Spinner ── */
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Fade-in ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--bg-content);
+  border: 1px solid var(--border);
+}
+.empty-state h3 {
+  margin-bottom: 0.5rem;
+}
